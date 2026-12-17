@@ -1,22 +1,16 @@
 import React from "react";
-import { SafeAreaView, ScrollView } from "react-native";
-
+import { SafeAreaView, ScrollView, Text } from "react-native";
 import Renderer from "../core/renderer/Renderer";
+import { isScreen } from "../core/schema";
 import home from "../schemas/home.json";
-import { ScreenSchema } from "../types/ComponentModel";
-import { ComponentType } from "../types/ComponentTypes";
 
 const SDUIScreen = () => {
-  const homeSchema = home as ScreenSchema;
-  const components = homeSchema.components.map((component) => ({
-    ...component,
-    type: component.type as ComponentType,
-  }));
-
+  const screen: unknown = home;
+  if (!isScreen(screen)) return <Text>Unsupported home screen configuration</Text>;
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView>
-        <Renderer components={components} />
+        <Renderer components={screen.components} />
       </ScrollView>
     </SafeAreaView>
   );

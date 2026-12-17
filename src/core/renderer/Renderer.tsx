@@ -1,3 +1,4 @@
+import { lookup } from "../schema";
 import React from "react";
 import { View } from "react-native";
 
@@ -16,7 +17,7 @@ const Renderer: React.FC<RendererProps> = ({ components }) => {
     <View>
       {components.map((component) => {
         const Component =
-          ComponentRegistry[component.type] || UnknownComponent;
+          lookup(ComponentRegistry, component.type, UnknownComponent);
 
         return (
           <Component
