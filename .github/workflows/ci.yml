@@ -17,3 +17,6 @@ jobs:
           npm test
           npm run typecheck
           npx expo export --platform web
+          npx --yes @biomejs/biome@1.9.4 lint src/core/schema.ts tests/schema.test.mjs
+          npx --yes prettier@3.5.3 --debug-check src/core/schema.ts tests/*.mjs
+          docker build -t sdui .
