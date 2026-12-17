@@ -1,5 +1,21 @@
 # Cars24 SDUI
 
+[![CI](https://github.com/amansingh1426/Cars24SDUI/actions/workflows/ci.yml/badge.svg)](https://github.com/amansingh1426/Cars24SDUI/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Render a vehicle browsing screen from versioned JSON with Expo. This independent demonstration reads bundled JSON. A separate local endpoint previews the same configuration without changing app behavior.
+
+```mermaid
+flowchart TD
+    JSON --> Validation
+    Validation --> Renderer
+    Renderer --> Registry
+    Registry --> Components
+    Registry --> Fallback
+```
+
+[Verification guide](docs/verification.md)
+
+
 ## Project Overview
 
 Cars24 SDUI is a React Native + Expo project that demonstrates a simple Schema-Driven UI (SDUI) approach for building a car-buying style home screen. The project contains both a direct, statically composed screen and an SDUI layer that can render UI from a JSON schema using a component registry and renderer.
@@ -204,3 +220,7 @@ This project demonstrates:
 - How JSON can be used as a lightweight screen configuration layer
 - How reusable React Native components can be composed into a single experience
 - The basics of action handling in a UI-driven architecture
+
+## License and contact
+
+[MIT](LICENSE) for original code. External models, data and media retain their own terms. [Aman Kumar Singh](https://github.com/amansingh1426) · [Report an issue](https://github.com/amansingh1426/Cars24SDUI/issues)
